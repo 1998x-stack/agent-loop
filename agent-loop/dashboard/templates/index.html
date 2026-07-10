@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Loop Studio</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="scan-line" id="scan-line"></div>
+        <header class="top-bar">
+            <div class="top-left">
+                <span class="logo">◈ Agent Loop Studio</span>
+                <span class="top-sep">·</span>
+                <span id="project-name">—</span>
+                <span class="top-sep">·</span>
+                <span id="iteration-info"></span>
+            </div>
+            <div class="top-right">
+                <span id="status-badge" class="badge idle">⏸ Idle</span>
+            </div>
+        </header>
+        <div class="layout">
+            <nav class="sidebar">
+                <button class="nav-btn active" data-panel="overview">
+                    <span class="icon">◉</span> Overview
+                </button>
+                <button class="nav-btn" data-panel="features">
+                    <span class="icon">⊞</span> Features
+                </button>
+                <button class="nav-btn" data-panel="files">
+                    <span class="icon">⊟</span> Files
+                </button>
+                <button class="nav-btn" data-panel="timeline">
+                    <span class="icon">◷</span> Timeline
+                </button>
+                <button class="nav-btn" data-panel="artifacts">
+                    <span class="icon">⊡</span> Artifacts
+                </button>
+                <button class="nav-btn" data-panel="settings">
+                    <span class="icon">⊙</span> Settings
+                </button>
+            </nav>
+            <main class="content" id="main-content">
+                <div id="loading" class="loading">Loading project state…</div>
+            </main>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

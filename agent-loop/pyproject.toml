@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-loop"
+version = "0.1.0"
+description = "CLI wrapper for the two-agent AI coding loop pattern with visualization dashboard"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "pyyaml>=6.0",
+    "flask>=3.0",
+]
+license = "MIT"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+agent-loop = "agent_loop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_loop*", "dashboard*"]
+
+[tool.setuptools.package-data]
+"agent_loop" = ["prompts/*.md", "config.yaml"]
+"dashboard" = ["static/*", "templates/*"]

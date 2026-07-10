@@ -1,0 +1,16 @@
+# Agent Loop — package default configuration.
+# Override in ~/.config/agent-loop/config.yaml or ./.agent-loop/config.yaml
+
+opencode:
+  model: "agent-loop/standard"
+
+api:
+  base_url: "https://iagent.iauto.com/v1"
+  api_key_env: "IAUTO_API_KEY"
+
+dashboard:
+  port: 8080
+  auto_open: true
+
+loop:
+  max_iterations: 100
