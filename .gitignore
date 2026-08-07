@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# ---- Tests / coverage ----
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Frontend (console) ----
+node_modules/
+frontend/node_modules/
+/dist/
+
+# ---- Env / secrets ----
+.env
+.env.*
+
+# ---- Editor / OS ----
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# ---- Local tooling caches ----
+.superpowers/
+.claude/

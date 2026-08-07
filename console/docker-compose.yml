@@ -1,0 +1,19 @@
+# Agent Loop Console
+
+services:
+  console:
+    build: .
+    image: agent-loop-console:latest
+    container_name: agent-loop-console
+    ports:
+      - "8080:8080"
+    environment:
+      - IAUTO_API_KEY=${IAUTO_API_KEY:?IAUTO_API_KEY is required}
+      - IAUTO_BASE_URL=${IAUTO_BASE_URL:-https://iagent.iauto.com/v1}
+      - IAUTO_MODEL=${IAUTO_MODEL:-iagent/standard}
+      - CONSOLE_PORT=8080
+    volumes:
+      - tasks_data:/tasks
+
+volumes:
+  tasks_data:
