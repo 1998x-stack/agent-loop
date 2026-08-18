@@ -2,7 +2,11 @@
 
 A lightweight orchestration layer that lets AI coding agents make structured, incremental progress across multiple sessions. Install the Python package for the full CLI + dashboard experience, or drop in the portable shell wrapper — same two-agent pattern, your choice of delivery.
 
-## What It Does
+> 中文一句话：解决上下文窗口问题的多会话编排层——Initializer Agent 定计划，Execute Agent 每会话只做一个 feature；状态存文件系统而非模型上下文，所以每会话全新但知道下一步。
+
+## What It Does（它解决什么）
+
+> 中文要点：核心是「每会话一个 feature + 干净退出 + 文件系统即记忆」的增量约定。
 
 Agent Loop solves the context-window problem. Instead of cramming an entire project into one prompt, it splits the work across sessions: an **Initializer Agent** sets up the plan, then **Execute Agents** implement one feature each, picking up where the last session left off. State lives in the filesystem — not in model context — so every session starts fresh but knows exactly what's next.
 
@@ -134,6 +138,20 @@ Environment variables in config values (`${VAR}` and `${VAR:-default}`) are expa
 │                • Commits, updates progress, exits     │
 └──────────────────────────────────────────────────────┘
 ```
+
+## The Harness Lineage（本系定位）
+
+`agent-loop` 将 `effective-harness` 的「双 Agent 跨会话」理念固化为**可安装的 Python 包**（CLI + 可视化 dashboard + shell wrapper 三选一交付）：
+
+| 成员 | 定位 | 与 agent-loop 的关系 |
+|------|------|----------------------|
+| `effective-harness` | 零配置 bash 双 Agent | 同源理念；agent-loop 做成了包 + CLI + dashboard |
+| **agent-loop** | 多会话 Init/Execute 编排 | --- 本仓库 |
+| `ralph-loop` | 确定性自治循环 | 从「每会话一个 feature」演进到「全自动化直至完成」 |
+| `loop-runner` | Generator–Evaluator 循环引擎 | 同为「生成→验证」循环，agent-loop 偏编排、loop-runner 偏执行 |
+| `tiny/mid-harness` | 执行引擎 | agent-loop 在其上层做会话编排 |
+
+> 交付三选一：`pip install agent-loop`（完整 CLI + dashboard）/ 便携 shell wrapper（同构双 Agent，零依赖）。
 
 ## Feature List Format
 
